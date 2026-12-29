@@ -261,12 +261,12 @@ label { display: block; margin: 10px 0 4px; font-weight: 600; font-size: 0.9rem;
 </main>
 
 <nav class="bottom-nav">
-  <button data-tab="dashboard" class="active"><span class="icon">🏠</span>Home</button>
-  <button data-tab="meals"><span class="icon">🍽️</span>Meals</button>
-  <button data-tab="grocery"><span class="icon">🛒</span>Grocery</button>
-  <button data-tab="workout"><span class="icon">💪</span>Workout</button>
-  <button data-tab="progress"><span class="icon">📈</span>Progress</button>
-  <button data-tab="settings"><span class="icon">⚙️</span>Settings</button>
+  <button type="button" data-tab="dashboard" class="active" onclick="switchTab('dashboard')"><span class="icon">🏠</span>Home</button>
+  <button type="button" data-tab="meals" onclick="switchTab('meals')"><span class="icon">🍽️</span>Meals</button>
+  <button type="button" data-tab="grocery" onclick="switchTab('grocery')"><span class="icon">🛒</span>Grocery</button>
+  <button type="button" data-tab="workout" onclick="switchTab('workout')"><span class="icon">💪</span>Workout</button>
+  <button type="button" data-tab="progress" onclick="switchTab('progress')"><span class="icon">📈</span>Progress</button>
+  <button type="button" data-tab="settings" onclick="switchTab('settings')"><span class="icon">⚙️</span>Settings</button>
 </nav>
 
 <script>
@@ -315,12 +315,8 @@ function switchTab(tabId) {
   const btn = document.querySelector(`.bottom-nav button[data-tab="${tabId}"]`);
   if (btn) btn.classList.add('active');
 }
-
+// Remove the dynamic onclick assignment since we now use inline
 function updateUI() {
-  // Attach nav listeners once
-  document.querySelectorAll('.bottom-nav button').forEach(btn => {
-    btn.onclick = () => switchTab(btn.dataset.tab);
-  });
   const calPct = Math.min(100, (state.daily.eatenCalories / state.profile.calorieTarget)*100);
   document.getElementById('cal-progress').style.width = calPct + '%';
   document.getElementById('cal-text').textContent = `${state.daily.eatenCalories} / ${state.profile.calorieTarget} kcal`;
@@ -487,6 +483,7 @@ window.toggleGrocery=toggleGrocery; window.copyGrocery=copyGrocery; window.logWe
 window.saveWorkoutLog=saveWorkoutLog; window.calculateTargets=calculateTargets; window.savePrefs=savePrefs;
 window.enableReminders=enableReminders;
 window.addGroceryItem=addGroceryItem;
+window.switchTab=switchTab;
 </script>
 </body>
 </html>
